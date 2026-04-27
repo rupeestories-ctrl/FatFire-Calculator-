@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India FatFIRE Calculator | Rupee Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6ed;
+    --cream-dark: #f0e9d6;
+    --cream-darker: #e8dfc3;
+    --navy: #1a2e4a;
+    --navy-deep: #0f1d33;
+    --navy-soft: #2a4060;
+    --gold: #b8932f;
+    --gold-soft: #d4b260;
+    --gold-pale: #ede0bd;
+    --gold-paler: #f5ecd0;
+    --rust: #b5432a;
+    --green: #3a6b4a;
+    --text: #2a2a2a;
+    --text-soft: #5a5a5a;
+    --text-faint: #8a8a8a;
+    --border: #d8cfb8;
+    --border-light: #e5dec5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+    font-size: 14px;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* HEADER */
+  header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .brand { display: flex; align-items: baseline; gap: 0.75rem; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem; font-weight: 700;
+    color: var(--navy); line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 600;
+  }
+  .tagline {
+    font-size: 0.85rem; color: var(--text-soft);
+    max-width: 480px; text-align: right;
+  }
+  @media (max-width: 700px) { .tagline { text-align: left; } }
+
+  /* ASSUMPTION BANNER */
+  .assumption-banner {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 0.7rem 1.25rem;
+    border-radius: 3px;
+    margin-bottom: 1.25rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .assumption-banner .pill {
+    background: var(--gold);
+    color: white;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .assumption-banner strong { color: var(--gold-soft); }
+  .assumption-banner a { color: var(--gold-soft); text-decoration: underline; }
+
+  /* HOOK LINE — punchy callout between banner and inputs */
+  .hook-line {
+    background: var(--gold-paler);
+    border-left: 3px solid var(--gold);
+    padding: 0.65rem 1.1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--navy);
+    font-weight: 500;
+    border-radius: 2px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 1.25rem;
+  }
+  @media (max-width: 950px) { .grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.25rem 1.4rem;
+  }
+
+  .panel-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.01em;
+  }
+  .panel-sub {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    margin-bottom: 1.1rem;
+  }
+
+  /* INPUT FIELDS */
+  .field { margin-bottom: 1rem; }
+  .field label {
+    display: block; font-size: 0.65rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-soft); margin-bottom: 0.5rem;
+  }
+  .field-hint {
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+
+  input[type="number"], select {
+    width: 100%; padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border); background: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    color: var(--text); border-radius: 2px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  input[type="number"]:focus, select:focus {
+    outline: none; border-color: var(--gold); background: white;
+  }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  .tier-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.3rem; }
+  .tier-btn {
+    padding: 0.5rem 0.4rem; border: 1px solid var(--border);
+    background: var(--cream); color: var(--navy);
+    font-family: inherit; font-size: 0.78rem; font-weight: 500;
+    cursor: pointer; border-radius: 2px; transition: all 0.12s;
+    text-align: left;
+  }
+  .tier-btn:hover { border-color: var(--gold); }
+  .tier-btn.active { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+  .tier-btn small {
+    display: block; font-size: 0.6rem; opacity: 0.65;
+    font-weight: 400; margin-top: 0.15rem;
+  }
+
+  /* SLIDER */
+  .slider-group { display: flex; flex-direction: column; gap: 0.3rem; }
+  .slider-row { display: flex; align-items: center; gap: 0.65rem; }
+  .slider-row input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none; appearance: none;
+    height: 4px; background: var(--cream-dark);
+    border-radius: 2px; outline: none; cursor: pointer;
+  }
+  .slider-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%; background: var(--gold);
+    border: 2px solid white; cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .slider-row input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px;
+    border-radius: 50%; background: var(--gold);
+    border: 2px solid white; cursor: pointer;
+  }
+  .slider-row .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--navy); min-width: 1.5rem; text-align: right;
+  }
+  .slider-row .slider-tag {
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    min-width: 3.2rem;
+    text-align: left;
+  }
+
+  /* RESULTS */
+  .results-header {
+    display: flex; justify-content: space-between;
+    align-items: baseline; margin-bottom: 1rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--gold);
+  }
+  .results-header h2 {
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--navy); margin: 0;
+  }
+  .city-tier-display {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+  }
+
+  .real-return-bar {
+    background: var(--cream-dark);
+    border-left: 3px solid var(--gold);
+    padding: 0.55rem 0.85rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .real-return-bar strong {
+    color: var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .real-return-bar .key {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    font-weight: 600;
+  }
+
+  /* RUNWAY DISPLAY */
+  .runway-display {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--cream);
+    border-radius: 3px;
+    margin-bottom: 1.1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .runway-display::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    opacity: 0.15;
+  }
+  .runway-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold-soft);
+    margin-bottom: 0.4rem;
+    position: relative;
+    z-index: 1;
+  }
+  .runway-years {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--cream);
+    position: relative;
+    z-index: 1;
+  }
+  .runway-years.infinite { color: var(--gold-soft); }
+  .runway-unit {
+    font-size: 0.95rem;
+    color: var(--gold-soft);
+    margin-top: 0.4rem;
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+  }
+  .runway-verdict {
+    margin-top: 0.85rem;
+    font-size: 0.85rem;
+    color: var(--cream);
+    padding: 0.6rem 0.85rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    position: relative;
+    z-index: 1;
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  .runway-transitions {
+    margin-top: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .runway-transitions:empty { display: none; }
+  .runway-transitions .transition-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 178, 96, 0.3);
+    padding: 0.3rem 0.65rem;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    color: var(--gold-soft);
+    line-height: 1.3;
+  }
+  .runway-transitions .transition-pill strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  /* SUSTAINABLE CORPUS */
+  .sustainable {
+    background: var(--gold-pale);
+    border: 1px solid var(--gold);
+    padding: 0.85rem 1rem;
+    border-radius: 3px;
+    margin-bottom: 1.1rem;
+  }
+  .sustainable-label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .sustainable-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .sustainable-sub {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    margin-top: 0.25rem;
+  }
+
+  /* BREAKDOWN */
+  .breakdown {
+    background: var(--cream);
+    padding: 1rem 1.1rem;
+    border-radius: 3px;
+    margin-bottom: 1.1rem;
+  }
+  .breakdown h3 {
+    font-size: 0.85rem;
+    color: var(--navy);
+    margin-bottom: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.82rem;
+  }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-label { color: var(--text-soft); }
+  .breakdown-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .breakdown-total {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 2px solid var(--navy);
+  }
+  .breakdown-total .breakdown-label {
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+  .breakdown-total .breakdown-value {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--rust);
+  }
+
+  /* CHART */
+  .chart-wrap {
+    background: var(--cream);
+    padding: 1rem 1.1rem;
+    border-radius: 3px;
+    margin-bottom: 1.1rem;
+  }
+  .chart-wrap h3 {
+    font-size: 0.85rem;
+    color: var(--navy);
+    margin-bottom: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  #depletion-chart {
+    width: 100%;
+    height: 200px;
+  }
+
+  /* TIER COMPARISON */
+  .tier-compare {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+  }
+  @media (max-width: 600px) { .tier-compare { grid-template-columns: repeat(2, 1fr); } }
+
+  .tier-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 0.65rem 0.5rem;
+    border-radius: 3px;
+    text-align: center;
+  }
+  .tier-card.current {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+  .tier-card-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+    opacity: 0.75;
+  }
+  .tier-card-years {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .tier-card-cost {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    opacity: 0.7;
+    margin-top: 0.25rem;
+  }
+
+  /* DASHBOARD LINK */
+  .dashboard-link {
+    display: inline-block;
+    margin-top: 0.85rem;
+    background: var(--gold);
+    color: white;
+    padding: 0.55rem 1rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    transition: background 0.12s;
+  }
+  .dashboard-link:hover { background: var(--navy); }
+  .dashboard-link::before { content: '← '; }
+
+  /* CREDIT */
+  .credit-note {
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    margin-top: 0.85rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+    line-height: 1.5;
+  }
+
+  /* ADVANCED SECTION */
+  .advanced-section {
+    margin-top: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border);
+  }
+  .advanced-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    padding: 0.3rem 0;
+  }
+  .advanced-header:hover { color: var(--navy); }
+  .advanced-chevron {
+    transition: transform 0.15s;
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--gold);
+  }
+  .advanced-section.open .advanced-chevron { transform: rotate(90deg); }
+  .advanced-body { padding-top: 0.5rem; }
+  .advanced-body .field label input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--gold);
+  }
+
+  /* FOOTER */
+  .footer-note {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+  .footer-note strong { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="eyebrow">Rupee Stories</div>
+      <h1>FatFIRE Calculator</h1>
+    </div>
+    <div class="tagline">How long does your dollar corpus last as rupee runway in an Indian city?</div>
+  </header>
+
+  <div class="assumption-banner">
+    <span class="pill">Real return model</span>
+    <span>Runway shown is <strong>in today's rupees</strong>, using <strong>real return = (1+nominal)/(1+inflation) − 1</strong> (Fisher equation). Default 0% nominal vs inflation — the conservative assumption from the source comment. Adjust below to model an aggressive portfolio. For city cost ranges only, see the <a href="nri-cost-dashboard.html">cost dashboard</a>.</span>
+  </div>
+
+  <div class="hook-line"><strong>Example:</strong> Same $1.8M, family of 4, 2 kids in school. Bangalore Comfortable: ~20 years. Hyderabad: ~33 years. <em>(at 0% real return — your inputs change this.)</em></div>
+
+  <div class="grid">
+    <!-- INPUT PANEL -->
+    <div class="panel">
+      <div class="panel-title">Your situation</div>
+      <p class="panel-sub">All figures in today's money. Assumes you rent and do not buy property.</p>
+
+      <div class="field">
+        <label>Corpus available</label>
+        <div class="field-row">
+          <input type="number" id="corpus" value="1800000" step="50000">
+          <select id="corpus-currency">
+            <option value="USD" selected>USD</option>
+            <option value="INR">INR (lakhs)</option>
+          </select>
+        </div>
+        <div class="field-hint" id="corpus-display"></div>
+      </div>
+
+      <div class="field">
+        <label>City</label>
+        <select id="city"></select>
+      </div>
+
+      <div class="field">
+        <label>Lifestyle tier</label>
+        <div class="tier-buttons">
+          <button class="tier-btn" data-tier="lean">Lean<small>Decent, modest</small></button>
+          <button class="tier-btn active" data-tier="comfortable">Comfortable<small>Good area, good school</small></button>
+          <button class="tier-btn" data-tier="fatfire">FatFIRE<small>Premium everything</small></button>
+          <button class="tier-btn" data-tier="ultra">Ultra<small>Top of market</small></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Family size</label>
+        <div class="slider-group">
+          <div class="slider-row">
+            <input type="range" id="family" min="1" max="8" value="4">
+            <span class="count" id="family-count">4</span>
+          </div>
+          <div class="field-hint">Total people · scales travel + groceries</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Kids in school</label>
+        <div class="slider-group">
+          <div class="slider-row">
+            <input type="range" id="kids" min="0" max="6" value="2">
+            <span class="count" id="kids-count">2</span>
+            <span class="slider-tag">premium</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="kids-local" min="0" max="6" value="0">
+            <span class="count" id="kids-local-count">0</span>
+            <span class="slider-tag">local</span>
+          </div>
+          <div class="field-hint" id="school-per-kid-hint"></div>
+          <div class="field-hint">Local CBSE/state board ≈ 25% of premium intl. Mix as needed.</div>
+          <div class="field-hint" style="color: var(--rust); font-weight: 500; margin-top: 0.25rem;">School is the biggest cost driver in most cities.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Luxury car (one-time outright purchase)</label>
+        <select id="car">
+          <option value="0">None / use existing car</option>
+          <option value="2500000">Premium Indian SUV (Tata Harrier, XUV700 top) ~25L</option>
+          <option value="6000000" selected>Entry German luxury (Audi Q5, Volvo XC60, GLC) ~60-75L</option>
+          <option value="12000000">Mid-luxury SUV (BMW X5, Mercedes GLE) ~95L-1.1cr</option>
+          <option value="18000000">Full-size luxury (BMW X7, GLS, Range Rover Sport) ~1.3-1.6cr</option>
+          <option value="35000000">Ultra-luxury (Range Rover SV, Maybach GLS, Land Cruiser) ~2.3-3.5cr</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>First-year setup costs (furnishing, deposit, move-in)</label>
+        <select id="setup-mode">
+          <option value="none">Don't include · use existing furniture</option>
+          <option value="lo" selected>Lower end · reuse furniture, delay upgrades</option>
+          <option value="hi">Upper end · full refurbishment, top-tier deposit</option>
+        </select>
+        <div class="field-hint" id="setup-cost-display"></div>
+        <div class="field-hint" style="color: var(--rust); font-weight: 500; margin-top: 0.35rem;">Most people underestimate this by 2 to 3 times.</div>
+      </div>
+
+      <div class="field">
+        <label>Returns & inflation</label>
+        <div class="field-row">
+          <div>
+            <input type="number" id="return-rate" value="6" step="0.5" min="0" max="15">
+            <div class="field-hint">Nominal return %/yr</div>
+          </div>
+          <div>
+            <input type="number" id="inflation" value="6" step="0.5" min="0" max="15">
+            <div class="field-hint">Inflation %/yr</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>USD → INR rate</label>
+        <input type="number" id="fx-rate" value="84" step="0.5">
+        <div class="field-hint">For corpus conversion</div>
+      </div>
+
+      <div class="advanced-section">
+        <div class="advanced-header" id="advanced-toggle">
+          <span class="advanced-chevron">›</span>
+          <span>Advanced · income, transitions, stress test</span>
+        </div>
+        <div class="advanced-body" id="advanced-body" style="display: none;">
+
+          <div class="field">
+            <label>Monthly income (rental, pension, side)</label>
+            <div class="field-row">
+              <input type="number" id="monthly-income" value="0" step="10000" min="0">
+              <select id="monthly-income-currency" disabled>
+                <option>INR</option>
+              </select>
+            </div>
+            <div class="field-hint" id="income-display"></div>
+            <div class="field-hint">Assumed to grow with inflation — constant in real terms.</div>
+          </div>
+
+          <div class="field">
+            <label>Years of school cost remaining</label>
+            <div class="slider-group">
+              <div class="slider-row">
+                <input type="range" id="school-duration" min="0" max="25" value="12">
+                <span class="count" id="school-duration-count">12</span>
+              </div>
+              <div class="field-hint">After this many years, school cost drops to zero (kids age out). Default 12 years for typical early-school returnees. Set to 25 if your kids are very young.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>
+              <input type="checkbox" id="edu-uplift" style="margin-right: 0.4rem; vertical-align: middle;">
+              Education inflation +2% above CPI
+            </label>
+            <div class="field-hint">School fees historically grow faster than general inflation</div>
+          </div>
+
+          <div class="field">
+            <label>
+              <input type="checkbox" id="shock-test" style="margin-right: 0.4rem; vertical-align: middle;">
+              Stress test: bad first 3 years
+            </label>
+            <div class="field-hint">Simulate -10%, -5%, 0% nominal returns in years 1-3 to show sequence-of-returns risk</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="panel">
+      <div class="results-header">
+        <h2>Your runway</h2>
+        <span class="city-tier-display" id="city-tier-display"></span>
+      </div>
+
+      <div class="real-return-bar" id="real-return-bar"></div>
+
+      <div class="runway-display">
+        <div class="runway-label">Years your corpus lasts</div>
+        <div class="runway-years" id="runway-years">--</div>
+        <div class="runway-unit" id="runway-unit">years</div>
+        <div class="runway-verdict" id="verdict"></div>
+        <div class="runway-transitions" id="transitions"></div>
+      </div>
+
+      <div class="sustainable">
+        <div class="sustainable-label">Corpus needed for perpetuity</div>
+        <div class="sustainable-value" id="sustainable-value">--</div>
+        <div class="sustainable-sub" id="sustainable-sub">based on your real return assumption</div>
+      </div>
+
+      <div class="breakdown">
+        <h3>Annual cost breakdown</h3>
+        <div id="breakdown-rows"></div>
+      </div>
+
+      <div class="chart-wrap">
+        <h3>Corpus depletion (real terms)</h3>
+        <svg id="depletion-chart" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="breakdown">
+        <h3>Same corpus, different tier</h3>
+        <p class="panel-sub" style="margin-bottom: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--rust);">This is the real trade-off.</p>
+        <p class="panel-sub" style="margin-bottom: 0.5rem; font-size: 0.72rem; font-style: italic;">Same money. Only lifestyle changed.</p>
+        <div class="tier-compare" id="tier-compare"></div>
+      </div>
+
+      <a class="dashboard-link" href="nri-cost-dashboard.html">Browse all 19 cities</a>
+
+      <div class="credit-note">
+        Cost data shared with the NRI Cost Dashboard. Calibration informed by a community comment from a Bangalore resident on r/FatFIRE, October 2025. The numbers are starting estimates and will swing 20-30% based on neighborhood, community, school, and negotiation.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <strong>What this tool models.</strong> Real return (Fisher equation) · school cost dropping when kids age out · education inflation above CPI (optional) · sequence-of-returns risk via shock test (optional) · ongoing income offsetting expense · setup cost deduction · mixed premium/local schooling.<br><br>
+    <strong>What it does not model.</strong> Indian tax on US-source income · capital gains tax (US or India) · FBAR/FATCA reporting cost · healthcare premiums or major medical events · parents' medical and elder care costs · property purchase, EMIs, or rent escalation · INR depreciation versus USD over decades · variable returns year over year (the constant-real-return assumption hides volatility — even with shock test on, only the first 3 years are stressed).<br><br>
+    Any one of these can swing your runway by 20-40%. Treat this calculator as a directional sanity check, not a final answer. Budget high. Rejoice if you spend less.<br><br>
+    Built for <strong>r/rupeestories</strong> · <strong>rupeestories.substack.com</strong>
+  </div>
+</div>
+
+<script>
+/* ===== INLINED: cities-data.js (shared data for dashboard + calculator) ===== */
+/* =====================================================================
+ * cities-data.js
+ * Canonical data + helpers for the Rupee Stories cost tools.
+ * Both india-fatfire-calculator.html and nri-cost-dashboard.html load this.
+ *
+ * To update prices: edit this file once. Both tools pick up the change.
+ * ===================================================================== */
+
+// =====================================================================
+// COMFORTABLE-tier baseline costs per city
+// monthly INR, except `school` (annual per kid) and `travel` (annual)
+// Calibrated for a returnee NRI family of 4 (2 adults + 2 kids).
+// =====================================================================
+const CITIES = [
+  // ===== TIER 1 =====
+  {
+    name: 'Mumbai', tier: 1, region: 'West / Maharashtra',
+    tagline: 'Financial capital. Apartment-only. Highest rents in India.',
+    neighborhoods: 'Bandra West, Worli, Lower Parel, Powai (premium tier)',
+    schools: 'Dhirubhai Ambani International, Aditya Birla World Academy, JBCN',
+    notes: 'No villa option at any reasonable price. Commute and air quality are tradeoffs. Largest premium economy market.',
+    costs: { rent: 400000, school: 1200000, help: 70000, groceries: 40000, utilities: 35000, misc: 55000, travel: 1200000 }
+  },
+  {
+    name: 'Bangalore', tier: 1, region: 'South / Karnataka',
+    tagline: 'Tech metropolis. Climate is the draw. Traffic is the cost.',
+    neighborhoods: 'Whitefield, Hebbal, Indiranagar, Sadashivanagar, Koramangala',
+    schools: 'Stonehill International, TISB, Inventure, Canadian International, Mallya Aditi',
+    notes: 'Largest selection of premium international schools in India. Villas available in north Bangalore. Traffic adds 10+ hrs/week.',
+    costs: { rent: 200000, school: 1200000, help: 60000, groceries: 35000, utilities: 25000, misc: 50000, travel: 1000000 }
+  },
+  {
+    name: 'Delhi NCR', tier: 1, region: 'North / NCR',
+    tagline: 'Power and policy capital. Gurgaon for villa life.',
+    neighborhoods: 'DLF Phase 1-5 Gurgaon, Lutyens, Vasant Vihar, Greater Kailash',
+    schools: 'American Embassy School, Pathways, Heritage Xperiential, Step by Step',
+    notes: 'Severe winter air quality (AQI 400+) is the biggest non-financial cost. Excellent infrastructure in Gurgaon.',
+    costs: { rent: 200000, school: 1100000, help: 55000, groceries: 35000, utilities: 25000, misc: 45000, travel: 1000000 }
+  },
+  {
+    name: 'Pune', tier: 1, region: 'West / Maharashtra',
+    tagline: 'Bangalore alternative. Better climate, less traffic, smaller scale.',
+    neighborhoods: 'Koregaon Park, Kalyani Nagar, Boat Club Road, Kothrud',
+    schools: 'Mercedes-Benz International, Symbiosis, Vibgyor, Pawar Public',
+    notes: 'Many returning NRIs are picking Pune over Bangalore. Tradeoff is fewer top-tier schools.',
+    costs: { rent: 110000, school: 700000, help: 50000, groceries: 28000, utilities: 18000, misc: 38000, travel: 800000 }
+  },
+  {
+    name: 'Hyderabad', tier: 1, region: 'South / Telangana',
+    tagline: 'Best value tier 1. New infrastructure, good schools, sane traffic.',
+    neighborhoods: 'Jubilee Hills, Banjara Hills, Gachibowli, Kokapet, Kondapur',
+    schools: 'Oakridge International, Indus, CHIREC, Glendale, Aga Khan Academy',
+    notes: 'Often the answer when the math gets honest. 30 percent cheaper than Bangalore at every tier.',
+    costs: { rent: 110000, school: 750000, help: 45000, groceries: 28000, utilities: 18000, misc: 38000, travel: 800000 }
+  },
+  {
+    name: 'Chennai', tier: 1, region: 'South / Tamil Nadu',
+    tagline: 'Coastal, conservative, deep-rooted. Excellent schooling tradition.',
+    neighborhoods: 'Boat Club Road, Poes Garden, Adyar, ECR (East Coast Road)',
+    schools: 'American International, KC High, Chettinad Vidyashram, Padma Seshadri',
+    notes: 'Heat and humidity are real. Strong traditional school options. Very stable cost of living.',
+    costs: { rent: 100000, school: 700000, help: 45000, groceries: 28000, utilities: 18000, misc: 35000, travel: 800000 }
+  },
+  {
+    name: 'Kolkata', tier: 1, region: 'East / West Bengal',
+    tagline: 'Cultural capital. Cheapest tier 1. Slowest growth.',
+    neighborhoods: 'Alipore, Ballygunge, Salt Lake City, Rajarhat New Town',
+    schools: 'Calcutta International, La Martiniere, Modern High, South City',
+    notes: 'Best dollar-to-comfort ratio of all tier 1 cities. Limited international school options at premium tier.',
+    costs: { rent: 75000, school: 500000, help: 40000, groceries: 25000, utilities: 15000, misc: 32000, travel: 700000 }
+  },
+
+  // ===== TIER 2 =====
+  {
+    name: 'Goa', tier: 2, region: 'West / Goa',
+    tagline: 'Lifestyle premium territory. Beach life with NRI tax.',
+    neighborhoods: 'Assagao, Siolim, Sangolda, Dona Paula',
+    schools: 'Sharada Mandir, Sunshine Worldwide, Vasco American School',
+    notes: 'Rent and lifestyle costs are tier-1 priced because of demand from remote workers and second-home buyers. Few top schools.',
+    costs: { rent: 110000, school: 400000, help: 35000, groceries: 25000, utilities: 18000, misc: 35000, travel: 1000000 }
+  },
+  {
+    name: 'Chandigarh', tier: 2, region: 'North / Punjab-Haryana',
+    tagline: 'Planned city. Highest livability index in India. Premium tier 2.',
+    neighborhoods: 'Sector 8, 9, 10 (north), Sector 33, 35 (central)',
+    schools: 'American School, Strawberry Fields, Sacred Heart, Vivek High',
+    notes: 'Easy commute, clean, organized. Limited options at the very top of every category.',
+    costs: { rent: 80000, school: 450000, help: 35000, groceries: 25000, utilities: 15000, misc: 32000, travel: 800000 }
+  },
+  {
+    name: 'Ahmedabad', tier: 2, region: 'West / Gujarat',
+    tagline: 'Trade hub. Vegetarian friendly. Strong Gujarati NRI return base.',
+    neighborhoods: 'Bodakdev, SG Highway, Prahlad Nagar, Shilaj',
+    schools: 'Riverside School, DPS Bopal, Calorx Olive, Anand Niketan',
+    notes: 'Dry climate, low crime, reasonable infrastructure. Alcohol sales restricted (state law).',
+    costs: { rent: 75000, school: 400000, help: 35000, groceries: 22000, utilities: 14000, misc: 30000, travel: 700000 }
+  },
+  {
+    name: 'Jaipur', tier: 2, region: 'North / Rajasthan',
+    tagline: 'Heritage city. Growing tier 2. Pollution and water are real issues.',
+    neighborhoods: 'C-Scheme, Vaishali Nagar, Mansarovar, Civil Lines',
+    schools: 'Step by Step, Maharaja Sawai Man Singh, Jayshree Periwal, Neerja Modi',
+    notes: 'Strong school network growing. Summer is brutal (45+ degrees). Closer to family for many North Indian NRIs.',
+    costs: { rent: 65000, school: 400000, help: 32000, groceries: 22000, utilities: 13000, misc: 28000, travel: 700000 }
+  },
+  {
+    name: 'Lucknow', tier: 2, region: 'North / Uttar Pradesh',
+    tagline: 'Old-world charm meets new-build infrastructure.',
+    neighborhoods: 'Gomti Nagar, Hazratganj, Mahanagar, Aliganj',
+    schools: 'CMS (City Montessori), La Martiniere, Seth Anandram Jaipuria',
+    notes: 'CMS is a unique school model with global reach. Air quality is a winter concern.',
+    costs: { rent: 60000, school: 350000, help: 30000, groceries: 22000, utilities: 12000, misc: 28000, travel: 600000 }
+  },
+  {
+    name: 'Kochi', tier: 2, region: 'South / Kerala',
+    tagline: 'Backwaters and Gulf-NRI returns. Steady and grounded.',
+    neighborhoods: 'Kakkanad, Marine Drive, Panampilly Nagar, Kadavanthra',
+    schools: 'Choice School, Toc H, Bhavans Adarsha, Global Public',
+    notes: 'Kerala monsoon is intense. Strong returnee community from the Gulf. Healthcare excellent.',
+    costs: { rent: 60000, school: 400000, help: 28000, groceries: 22000, utilities: 13000, misc: 28000, travel: 700000 }
+  },
+  {
+    name: 'Coimbatore', tier: 2, region: 'South / Tamil Nadu',
+    tagline: 'Manchester of South India. Industrial calm.',
+    neighborhoods: 'Race Course, RS Puram, Saibaba Colony, Vadavalli',
+    schools: 'TVS Matric, Stanes Anglo Indian, Chinmaya Vidyalaya, PSG Public',
+    notes: 'Mild climate year-round. Good for families with industrial business background. School choices limited at premium.',
+    costs: { rent: 55000, school: 300000, help: 30000, groceries: 22000, utilities: 13000, misc: 28000, travel: 600000 }
+  },
+  {
+    name: 'Indore', tier: 2, region: 'Central / Madhya Pradesh',
+    tagline: 'Cleanest city in India seven years running. Underrated.',
+    neighborhoods: 'Vijay Nagar, Bicholi Mardana, Old Palasia, Khajrana',
+    schools: 'Daly College, The Emerald Heights, Choithram, DPS Indore',
+    notes: 'Cleanest urban living in India by a wide margin. Sleepy on weekends. Limited international airport.',
+    costs: { rent: 50000, school: 350000, help: 28000, groceries: 20000, utilities: 12000, misc: 25000, travel: 500000 }
+  },
+  {
+    name: 'Trivandrum', tier: 2, region: 'South / Kerala',
+    tagline: 'Capital of Kerala. Slower pace. Coastal.',
+    neighborhoods: 'Kowdiar, Pattom, Kuravankonam, Vellayambalam',
+    schools: 'Christ Nagar, Loyola, Bhavans, St Thomas Residential',
+    notes: 'Quiet, green, affordable. Schools at the very top tier are limited.',
+    costs: { rent: 50000, school: 300000, help: 28000, groceries: 22000, utilities: 12000, misc: 25000, travel: 600000 }
+  },
+  {
+    name: 'Bhubaneswar', tier: 2, region: 'East / Odisha',
+    tagline: 'Smart-city blueprint. Government-driven growth.',
+    neighborhoods: 'Patia, Jaydev Vihar, Nayapalli, Saheed Nagar',
+    schools: 'KIIT International, DAV Public, Sai International, Mother\'s Public',
+    notes: 'Cyclones are a real concern. KIIT campus area is the strongest residential pick.',
+    costs: { rent: 45000, school: 300000, help: 25000, groceries: 20000, utilities: 12000, misc: 25000, travel: 500000 }
+  },
+  {
+    name: 'Vizag', tier: 2, region: 'South / Andhra Pradesh',
+    tagline: 'Coastal city. Slow lane. Naval port economy.',
+    neighborhoods: 'MVP Colony, Beach Road, Madhurawada, Seethammadhara',
+    schools: 'DAV Public, Delhi Public, Timpany, Visakha Valley',
+    notes: 'Beach and hills both nearby. Commercial aviation is limited. Best for retirees.',
+    costs: { rent: 50000, school: 300000, help: 28000, groceries: 22000, utilities: 12000, misc: 25000, travel: 500000 }
+  },
+  {
+    name: 'Mysuru', tier: 2, region: 'South / Karnataka',
+    tagline: 'Heritage city, 3 hours from Bangalore. Royal calm.',
+    neighborhoods: 'Vijayanagar, Saraswathipuram, Lakshmipuram, Yadavagiri',
+    schools: 'Mahajana, MIT International, Sadvidya, Vidyodaya',
+    notes: 'Great option for those who want Bangalore proximity without Bangalore costs. Limited career-track schools.',
+    costs: { rent: 50000, school: 300000, help: 28000, groceries: 22000, utilities: 12000, misc: 25000, travel: 500000 }
+  }
+];
+
+// =====================================================================
+// LIFESTYLE TIER MULTIPLIERS
+// Calibrated against a 2025 Bangalore resident cost breakdown on r/FatFIRE.
+// School and rent multipliers respect real market ceilings (Stonehill caps at ~20L/kid,
+// Embassy Boulevard rent caps around 4L). Travel scales aggressively at higher tiers
+// because that is where business-class + suite-room spend kicks in.
+// =====================================================================
+const TIER_MULT = {
+  lean:        { rent: 0.50, school: 0.40, help: 0.60, groceries: 0.70, utilities: 0.55, misc: 0.55, travel: 0.50 },
+  comfortable: { rent: 1.00, school: 1.00, help: 1.00, groceries: 1.00, utilities: 1.00, misc: 1.00, travel: 1.00 },
+  fatfire:     { rent: 1.50, school: 1.40, help: 1.30, groceries: 1.20, utilities: 1.40, misc: 1.30, travel: 2.20 },
+  ultra:       { rent: 2.00, school: 1.50, help: 1.50, groceries: 1.35, utilities: 1.80, misc: 1.40, travel: 4.00 }
+};
+
+const TIER_LABELS = {
+  lean: 'Lean',
+  comfortable: 'Comfortable',
+  fatfire: 'FatFIRE',
+  ultra: 'Ultra-Luxury'
+};
+
+// =====================================================================
+// COMPUTE costs for a given city + tier + family configuration
+// kidsPremium = children in premium/international school (full school cost)
+// kidsLocal   = children in local/CBSE school (~25% of premium school cost)
+// familySize  = total people in household (travel + groceries scale with this)
+// Baseline assumes family of 4. Travel scales sub-linearly because hotel rooms
+// have shared costs. Groceries scale linearly because food is per-person.
+// =====================================================================
+const LOCAL_SCHOOL_RATIO = 0.25; // local CBSE+ schools cost ~25% of premium intl
+
+function computeCity(city, tier, kidsPremium, familySize, kidsLocal) {
+  const m = TIER_MULT[tier];
+  const c = city.costs;
+  const baseFamily = 4;
+  // Travel scales with family — bumped from 0.7 to 0.8 for slightly more realistic family scaling
+  const travelFamilyFactor = Math.pow(familySize / baseFamily, 0.8);
+  const groceryFamilyFactor = familySize / baseFamily;
+  const localKids = kidsLocal || 0;
+
+  const premiumSchoolPerKid = c.school * m.school;
+  const localSchoolPerKid = c.school * m.school * LOCAL_SCHOOL_RATIO;
+  const totalSchoolAnnual = premiumSchoolPerKid * kidsPremium + localSchoolPerKid * localKids;
+
+  const monthly = {
+    rent:      c.rent * m.rent,
+    help:      c.help * m.help,
+    groceries: c.groceries * m.groceries * groceryFamilyFactor,
+    utilities: c.utilities * m.utilities,
+    misc:      c.misc * m.misc,
+    school:    totalSchoolAnnual / 12,
+    travel:    (c.travel * m.travel * travelFamilyFactor) / 12
+  };
+  const total = Object.values(monthly).reduce((a, b) => a + b, 0);
+
+  return {
+    ...city,
+    monthly,
+    total,
+    travel_annual: c.travel * m.travel * travelFamilyFactor,
+    school_annual_per_kid: premiumSchoolPerKid,
+    school_local_per_kid: localSchoolPerKid
+  };
+}
+
+// =====================================================================
+// SETUP COST estimate for first year of returning to India
+// These do NOT belong in monthly burn but they are real and large.
+// All ranges are total one-time spend, not monthly.
+//
+// NOTE on car: the `car` bucket below is used ONLY by the dashboard's
+// reference view (the red setup-cost callout). The calculator does NOT
+// include car in its setup deduction because the user picks an exact
+// car cost separately via the "Luxury car" dropdown — including it here
+// would double-count.
+// =====================================================================
+const SETUP_COSTS = {
+  // Lower / Upper bounds in INR
+  furnishing: { lean: [800000, 1500000],  comfortable: [1500000, 3500000], fatfire: [3500000, 7500000], ultra: [7500000, 15000000] },
+  deposit:    { lean: [600000, 1200000],  comfortable: [1200000, 2400000], fatfire: [1800000, 3600000], ultra: [2400000, 4800000] }, // 6 months rent typically
+  car:        { lean: [800000, 1500000],  comfortable: [2500000, 5000000], fatfire: [6000000, 12000000], ultra: [15000000, 35000000] }, // dashboard reference only
+  movein:     { lean: [200000, 500000],   comfortable: [500000, 1000000],  fatfire: [1000000, 2000000],  ultra: [2000000, 4000000] }
+  // appliances, school deposits, initial healthcare setup, parent move-in costs etc
+};
+
+function getSetupCostRange(tier) {
+  const t = SETUP_COSTS;
+  const lo = t.furnishing[tier][0] + t.deposit[tier][0] + t.car[tier][0] + t.movein[tier][0];
+  const hi = t.furnishing[tier][1] + t.deposit[tier][1] + t.car[tier][1] + t.movein[tier][1];
+  return { lo, hi };
+}
+
+// =====================================================================
+// FORMAT helper
+// =====================================================================
+function fmtINR(n) {
+  if (n >= 10000000) return `₹${(n / 10000000).toFixed(2)}cr`;
+  if (n >= 100000) return `₹${(n / 100000).toFixed(1)}L`;
+  if (n >= 10000) return `₹${(n / 1000).toFixed(0)}k`;
+  if (n >= 1000) return `₹${(n / 1000).toFixed(1)}k`;
+  return `₹${Math.round(n)}`;
+}
+
+</script>
+
+<script>
+const STORAGE_KEY = 'nri-calculator-state-v1';
+
+// ============================================
+// STATE — load defaults, then layer URL params, then localStorage
+// URL params win because they come from explicit dashboard navigation
+// ============================================
+const defaultState = {
+  corpus: 1800000,
+  corpusCurrency: 'USD',
+  citySlug: 'bangalore',
+  tier: 'comfortable',
+  family: 4,
+  kids: 2,
+  kidsLocal: 0,
+  carCost: 6000000,
+  setupMode: 'lo',
+  monthlyIncome: 0,
+  schoolDurationYears: 12,
+  educationUplift: false,
+  shockTest: false,
+  returnRate: 6,
+  inflation: 6,
+  fxRate: 84
+};
+
+let state = { ...defaultState };
+
+// Layer 1: localStorage
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  Object.keys(defaultState).forEach(k => {
+    if (saved[k] !== undefined) state[k] = saved[k];
+  });
+} catch (e) {}
+
+// Layer 2: URL params (override localStorage)
+const params = new URLSearchParams(window.location.search);
+if (params.has('city')) state.citySlug = params.get('city');
+if (params.has('tier')) state.tier = params.get('tier');
+if (params.has('kids')) state.kids = parseInt(params.get('kids')) || 2;
+if (params.has('kidsLocal')) state.kidsLocal = parseInt(params.get('kidsLocal')) || 0;
+if (params.has('family')) state.family = parseInt(params.get('family')) || 4;
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+// ============================================
+// HELPERS
+// ============================================
+function citySlugFromName(name) {
+  return name.toLowerCase().replace(/\s+/g, '-');
+}
+function cityByslug(slug) {
+  return CITIES.find(c => citySlugFromName(c.name) === slug) || CITIES.find(c => c.name === 'Bangalore');
+}
+
+function fmtUSD(n) {
+  if (n >= 1000000) return `$${(n / 1000000).toFixed(2)}M`;
+  if (n >= 1000) return `$${(n / 1000).toFixed(0)}k`;
+  return `$${Math.round(n)}`;
+}
+
+function getCorpusInINR() {
+  if (state.corpusCurrency === 'USD') return state.corpus * state.fxRate;
+  return state.corpus * 100000; // INR input is in lakhs
+}
+
+// ============================================
+// RUNWAY MATH
+// Takes full expense and income separately so school/income transitions don't double-subtract.
+// Supports: shock test (first 3 years bad returns), school cost drop-off after N years,
+// education inflation uplift on school component, ongoing income that offsets expense.
+// ============================================
+function calculateRunway(corpus, annualExpense, returnRate, inflationRate, shockTest, schoolDurationYears, schoolAnnualCost, annualIncome) {
+  const realReturn = (1 + returnRate / 100) / (1 + inflationRate / 100) - 1;
+  // Shock years: nominal returns of -10%, -5%, 0% in years 1, 2, 3 (then back to user's input)
+  const shockNominal = [-0.10, -0.05, 0];
+  // Education inflation uplift: applies a real (above-CPI) growth to school component
+  const eduUplift = state.educationUplift ? 0.02 : 0;
+  // Income is assumed to grow with inflation (real terms = constant)
+  const income = annualIncome || 0;
+  // Clamp non-school early to avoid negative transitions in edge cases (lean tier, low school)
+  const nonSchoolExpense = Math.max(0, annualExpense - schoolAnnualCost);
+
+  const expenseAtYear = (yearIdx) => {
+    let schoolThisYear = 0;
+    if (schoolDurationYears > yearIdx) {
+      // school cost grows in real terms by eduUplift% per year
+      schoolThisYear = schoolAnnualCost * Math.pow(1 + eduUplift, yearIdx);
+    }
+    return Math.max(0, nonSchoolExpense + schoolThisYear - income);
+  };
+  const realReturnAtYear = (yearIdx) => {
+    if (shockTest && yearIdx < 3) {
+      const nom = 1 + shockNominal[yearIdx];
+      return nom / (1 + inflationRate / 100) - 1;
+    }
+    return realReturn;
+  };
+
+  let balance = corpus;
+  const trail = [{ year: 0, balance: balance }];
+
+  for (let y = 1; y <= 80; y++) {
+    const r = realReturnAtYear(y - 1);
+    const expense = expenseAtYear(y - 1);
+    balance = balance * (1 + r) - expense;
+    trail.push({ year: y, balance: Math.max(0, balance) });
+    if (balance <= 0) {
+      const prev = trail[y - 1].balance;
+      const fractional = prev / (prev - balance);
+      const years = (y - 1) + fractional;
+      return { years: isNaN(years) || years < 0 ? y - 0.5 : years, trail, infinite: false };
+    }
+  }
+  // 80 years without depletion: only call it "sustainable" if real return is positive.
+  // Otherwise the corpus survived 80 years through luck/size, not because the math sustains.
+  const sustainable = realReturn > 0 && balance > 0;
+  return { years: 80, trail, infinite: sustainable };
+}
+
+// ============================================
+// MAIN COMPUTE + RENDER
+// ============================================
+function compute() {
+  const corpusINR = getCorpusInINR();
+  const usdEquiv = corpusINR / state.fxRate;
+
+  // Setup cost lookup — EXCLUDES car bucket because the user picks car separately
+  // (the dashboard's setup callout includes car for the reference view; here we don't double-count)
+  const t = SETUP_COSTS;
+  const setupLo = t.furnishing[state.tier][0] + t.deposit[state.tier][0] + t.movein[state.tier][0];
+  const setupHi = t.furnishing[state.tier][1] + t.deposit[state.tier][1] + t.movein[state.tier][1];
+
+  let setupDeduction = 0;
+  if (state.setupMode === 'lo') setupDeduction = setupLo;
+  else if (state.setupMode === 'hi') setupDeduction = setupHi;
+
+  const usableCorpus = Math.max(0, corpusINR - state.carCost - setupDeduction);
+
+  const city = cityByslug(state.citySlug);
+  const computed = computeCity(city, state.tier, state.kids, state.family, state.kidsLocal);
+  const annualExpense = computed.total * 12;
+  const schoolAnnualCost = computed.monthly.school * 12;
+
+  // Per-kid school cost hint — show user the unit cost transparently
+  const perKidHint = document.getElementById('school-per-kid-hint');
+  if (perKidHint) {
+    perKidHint.innerHTML = `<strong>${fmtINR(computed.school_annual_per_kid)}/yr</strong> per premium kid · <strong>${fmtINR(computed.school_local_per_kid)}/yr</strong> per local kid · in ${city.name} ${TIER_LABELS[state.tier]}`;
+  }
+
+  // Income offsets expense year over year (assumed to grow with inflation = constant in real terms)
+  const annualIncome = (state.monthlyIncome || 0) * 12;
+
+  // Pass full expense + income separately so school dropoff and income transitions compose cleanly
+  const result = calculateRunway(
+    usableCorpus,
+    annualExpense,
+    state.returnRate,
+    state.inflation,
+    state.shockTest,
+    state.schoolDurationYears,
+    schoolAnnualCost,
+    annualIncome
+  );
+  const realReturn = state.returnRate - state.inflation;
+
+  // Year-1 net expense for the withdrawal-rate display
+  const year1NetExpense = Math.max(0, annualExpense - annualIncome);
+
+  // Guard: zero or negative usable corpus means no meaningful withdrawal rate
+  const withdrawalRate = usableCorpus > 0 ? (year1NetExpense / usableCorpus) * 100 : Infinity;
+
+  // Display corpus context — show all deductions transparently
+  const corpusDisplayParts = [
+    `${fmtINR(corpusINR)}`,
+    `${fmtUSD(usdEquiv)}`
+  ];
+  if (state.carCost > 0) corpusDisplayParts.push(`car ${fmtINR(state.carCost)}`);
+  if (setupDeduction > 0) corpusDisplayParts.push(`setup ${fmtINR(setupDeduction)}`);
+  corpusDisplayParts.push(`usable ${fmtINR(usableCorpus)}`);
+  document.getElementById('corpus-display').textContent = corpusDisplayParts.join(' · ');
+
+  // Setup cost display under the dropdown
+  const setupCostDisplay = document.getElementById('setup-cost-display');
+  if (state.setupMode === 'none') {
+    setupCostDisplay.textContent = `No setup deduction · range at ${TIER_LABELS[state.tier]} tier would be ${fmtINR(setupLo)} – ${fmtINR(setupHi)} (excludes car)`;
+  } else {
+    setupCostDisplay.textContent = `Deducting ${fmtINR(setupDeduction)} · ${state.setupMode === 'lo' ? 'lower' : 'upper'} end at ${TIER_LABELS[state.tier]} tier · car deducted separately above`;
+  }
+
+  // City + tier label
+  document.getElementById('city-tier-display').textContent =
+    `${city.name} · ${TIER_LABELS[state.tier]}`;
+
+  // Real return bar with color-coded withdrawal rate
+  const preciseRealReturn = ((1 + state.returnRate / 100) / (1 + state.inflation / 100) - 1) * 100;
+  let wrBand, wrColor, wrText;
+  if (!isFinite(withdrawalRate)) {
+    wrBand = 'no draw'; wrColor = 'var(--green)'; wrText = '0.0%';
+  } else if (withdrawalRate <= 4) {
+    wrBand = 'safe'; wrColor = 'var(--green)'; wrText = withdrawalRate.toFixed(1) + '%';
+  } else if (withdrawalRate <= 6) {
+    wrBand = 'tight'; wrColor = 'var(--gold)'; wrText = withdrawalRate.toFixed(1) + '%';
+  } else {
+    wrBand = 'risky'; wrColor = 'var(--rust)'; wrText = withdrawalRate.toFixed(1) + '%';
+  }
+
+  const incomeNote = annualIncome > 0
+    ? ` · income <strong>${fmtINR(annualIncome)}/yr</strong> offsetting`
+    : '';
+  const shockNote = state.shockTest
+    ? ' · <span style="color: var(--rust); font-weight: 600;">shock test ON</span>'
+    : '';
+  const eduNote = state.educationUplift
+    ? ' · <span style="color: var(--rust); font-weight: 600;">edu +2%</span>'
+    : '';
+
+  const kidsDesc = state.kidsLocal > 0
+    ? `${state.kids}P+${state.kidsLocal}L kids`
+    : `${state.kids} kids in school`;
+
+  document.getElementById('real-return-bar').innerHTML = `
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline;">
+      <span><span class="key">Assumptions:</span> <strong>${state.returnRate}%</strong> nominal − <strong>${state.inflation}%</strong> inflation = <strong>${preciseRealReturn.toFixed(2)}%</strong> real · family of ${state.family} (${kidsDesc})${incomeNote}${shockNote}${eduNote}</span>
+    </div>
+    <div style="margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed var(--border); display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
+      <span style="font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); font-weight: 600;">Starting withdrawal</span>
+      <strong style="color: ${wrColor}; font-size: 1.05rem; font-family: 'JetBrains Mono', monospace;">${wrText}</strong>
+      <span style="color: ${wrColor}; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">${wrBand}</span>
+      <span style="font-size: 0.7rem; color: var(--text-faint); margin-left: auto; font-style: italic;">Above ~5% gets fragile quickly, depending on returns and timing. Income and school dropoff change this over time.</span>
+    </div>
+  `;
+
+  // Runway display
+  const runwayEl = document.getElementById('runway-years');
+  const verdictEl = document.getElementById('verdict');
+  if (result.infinite) {
+    runwayEl.textContent = '80+';
+    runwayEl.classList.add('infinite');
+    document.getElementById('runway-unit').textContent = 'years (model limit)';
+    verdictEl.textContent = `Corpus survives the 80-year simulation horizon at constant returns. Only holds if real return continues at this level — sequence-of-returns risk and lifestyle drift can still break a plan that looks sustainable on paper.`;
+  } else if (result.years >= 80) {
+    runwayEl.textContent = '80+';
+    runwayEl.classList.remove('infinite');
+    document.getElementById('runway-unit').textContent = 'years (model limit)';
+    verdictEl.textContent = `Corpus lasts 80+ years in this simulation, but real return is not positive — survival is from corpus size, not sustainable yield. A larger time horizon or a downturn would still deplete it.`;
+  } else if (usableCorpus <= 0) {
+    runwayEl.textContent = '0';
+    runwayEl.classList.remove('infinite');
+    document.getElementById('runway-unit').textContent = 'years';
+    verdictEl.textContent = `No usable corpus after car and setup costs. Either reduce these one-time deductions, raise the corpus, or model lower lifestyle costs.`;
+  } else {
+    runwayEl.textContent = result.years.toFixed(1);
+    runwayEl.classList.remove('infinite');
+    document.getElementById('runway-unit').textContent = result.years === 1 ? 'year' : 'years';
+
+    let verdict;
+    if (result.years < 5) {
+      verdict = `Under 5 years. This corpus does not buy you this lifestyle in ${city.name}. Drop a tier, cut kids in international school, or rebuild the corpus.`;
+    } else if (result.years < 10) {
+      verdict = `${result.years.toFixed(0)} years. Tight. Workable if you have other income coming, or if your kids finish school in this window.`;
+    } else if (result.years < 20) {
+      verdict = `${result.years.toFixed(0)} years. Decent runway. Enough to get kids through school. Not enough for a 40-year retirement.`;
+    } else if (result.years < 35) {
+      verdict = `${result.years.toFixed(0)} years. Solid. Most of a working-age retirement covered. Watch lifestyle creep.`;
+    } else {
+      verdict = `${result.years.toFixed(0)}+ years. Comfortable margin at constant returns. Sequence-of-returns risk still applies.`;
+    }
+    verdictEl.textContent = verdict;
+  }
+
+  // Transitions strip — surface the things that change runway over time
+  const transitionsEl = document.getElementById('transitions');
+  const transitions = [];
+  if (state.schoolDurationYears < 25 && (state.kids + state.kidsLocal) > 0 && schoolAnnualCost > 0) {
+    const monthlyDrop = schoolAnnualCost / 12;
+    transitions.push(`<span class="transition-pill">School cost drops to zero after <strong>year ${state.schoolDurationYears}</strong> · saves ${fmtINR(monthlyDrop)}/mo</span>`);
+  }
+  if (annualIncome > 0) {
+    transitions.push(`<span class="transition-pill">Income offsets <strong>${fmtINR(annualIncome)}/yr</strong> permanently</span>`);
+  }
+  if (state.shockTest) {
+    transitions.push(`<span class="transition-pill" style="border-color: rgba(181, 67, 42, 0.5);">Shock test active · −10%, −5%, 0% in years 1-3</span>`);
+  }
+  if (state.educationUplift && schoolAnnualCost > 0 && state.schoolDurationYears > 1) {
+    transitions.push(`<span class="transition-pill" style="border-color: rgba(181, 67, 42, 0.5);">Education inflation +2% above CPI</span>`);
+  }
+  transitionsEl.innerHTML = transitions.join('');
+
+  // Sustainable corpus: requires real return > 0 to make sense
+  // Uses net expense (after income) since income is a permanent stream
+  const realReturnFraction = (1 + state.returnRate / 100) / (1 + state.inflation / 100) - 1;
+  const sustainableEl = document.getElementById('sustainable-value');
+  const sustainableSubEl = document.getElementById('sustainable-sub');
+  const sustainableLabelEl = document.querySelector('.sustainable-label');
+
+  if (year1NetExpense <= 0) {
+    sustainableLabelEl.textContent = 'Income covers expenses';
+    sustainableEl.textContent = '₹0';
+    sustainableSubEl.textContent = `Your monthly income (${fmtINR(annualIncome)}/yr) meets or exceeds annual burn. No corpus draw needed.`;
+  } else if (realReturnFraction <= 0) {
+    sustainableLabelEl.textContent = 'No corpus is sustainable forever';
+    sustainableEl.textContent = '—';
+    sustainableSubEl.textContent = `At ${(realReturnFraction * 100).toFixed(2)}% real return, every withdrawal depletes principal. Perpetuity requires a positive real return.`;
+  } else {
+    const sustainableCorpus = year1NetExpense / realReturnFraction;
+    sustainableLabelEl.textContent = 'Corpus needed for perpetuity';
+    sustainableEl.textContent = `${fmtINR(sustainableCorpus)} · ${fmtUSD(sustainableCorpus / state.fxRate)}`;
+    sustainableSubEl.textContent = `at ${(realReturnFraction * 100).toFixed(1)}% real return · you have ${((usableCorpus / sustainableCorpus) * 100).toFixed(0)}% of this · assumes you never reduce spending`;
+  }
+
+  // Breakdown
+  const m = computed.monthly;
+  const totalKids = state.kids + state.kidsLocal;
+  const schoolRowLabel = state.kidsLocal > 0
+    ? `School fees (${state.kids} premium + ${state.kidsLocal} local)`
+    : `School fees (${state.kids} kid${state.kids === 1 ? '' : 's'})`;
+  // Travel: translate annual into trip count by tier (tangible vs abstract rupee amount)
+  const tripsByTier = {
+    lean: '1 international econ trip',
+    comfortable: '1-2 international econ trips',
+    fatfire: '2-3 trips, mix of econ + premium econ',
+    ultra: '2-3 trips, business class + suite hotels'
+  };
+  const travelHint = tripsByTier[state.tier] || '';
+
+  const rows = [
+    ['Rent', m.rent * 12, ''],
+    ['Maintenance & utilities', m.utilities * 12, ''],
+    ['Help (cook, maid, driver)', m.help * 12, ''],
+    ['Groceries', m.groceries * 12, ''],
+    ['Petrol, eating out, subs', m.misc * 12, ''],
+    [schoolRowLabel, m.school * 12, ''],
+    ['International travel', m.travel * 12, travelHint],
+  ];
+  let html = '';
+  rows.forEach(([label, val, hint]) => {
+    const hintHtml = hint
+      ? `<span style="font-size: 0.68rem; color: var(--text-faint); font-style: italic; margin-left: 0.4rem;">≈ ${hint}</span>`
+      : '';
+    html += `<div class="breakdown-row"><span class="breakdown-label">${label}${hintHtml}</span><span class="breakdown-value">${fmtINR(val)}/yr</span></div>`;
+  });
+  // Show income as a negative offset row when present, before the total
+  if (annualIncome > 0) {
+    html += `<div class="breakdown-row"><span class="breakdown-label" style="color: var(--green);">Income offset</span><span class="breakdown-value" style="color: var(--green);">−${fmtINR(annualIncome)}/yr</span></div>`;
+  }
+  // Show non-school burn before the final total — this is the clearest view of post-school life
+  if (schoolAnnualCost > 0 && (state.kids + state.kidsLocal) > 0) {
+    const withoutSchool = Math.max(0, year1NetExpense - schoolAnnualCost);
+    html += `<div class="breakdown-row" style="margin-top: 0.4rem; padding-top: 0.5rem; border-top: 1px solid var(--border);"><span class="breakdown-label" style="font-size:0.78rem; font-weight: 600; color: var(--green);">Without school</span><span class="breakdown-value" style="font-size:0.85rem; color: var(--green); font-weight: 600;">${fmtINR(withoutSchool)}/yr</span></div>`;
+    if (year1NetExpense > 0) {
+      html += `<div class="breakdown-row"><span class="breakdown-label" style="font-size:0.7rem; color: var(--text-faint); font-style: italic;">School is ${Math.min(100, (schoolAnnualCost / year1NetExpense) * 100).toFixed(0)}% of your current burn</span><span class="breakdown-value"></span></div>`;
+    }
+  }
+  html += `<div class="breakdown-row breakdown-total"><span class="breakdown-label">Net annual burn</span><span class="breakdown-value">${fmtINR(year1NetExpense)}/yr</span></div>`;
+  html += `<div class="breakdown-row"><span class="breakdown-label" style="font-size:0.72rem;">Monthly equivalent</span><span class="breakdown-value" style="font-size:0.72rem;">${fmtINR(year1NetExpense / 12)}/mo</span></div>`;
+  document.getElementById('breakdown-rows').innerHTML = html;
+
+  // Chart
+  drawChart(result.trail, usableCorpus);
+
+  // Tier compare
+  drawTierCompare(usableCorpus, city);
+
+  persist();
+}
+
+function drawChart(trail, initialCorpus) {
+  const svg = document.getElementById('depletion-chart');
+  const W = 600, H = 200, P = 30;
+  const maxYear = Math.max(...trail.map(t => t.year), 30);
+  const maxBal = Math.max(initialCorpus, ...trail.map(t => t.balance));
+
+  let pathD = '', areaD = '';
+  trail.forEach((pt, i) => {
+    const x = P + (pt.year / maxYear) * (W - 2 * P);
+    const y = H - P - (pt.balance / maxBal) * (H - 2 * P);
+    pathD += (i === 0 ? 'M' : 'L') + x + ' ' + y + ' ';
+    if (i === 0) areaD += `M ${x} ${H - P} L ${x} ${y} `;
+    else areaD += `L ${x} ${y} `;
+    if (i === trail.length - 1) areaD += `L ${x} ${H - P} Z`;
+  });
+
+  const tickInterval = maxYear > 30 ? 10 : 5;
+  let ticksHtml = '';
+  for (let y = 0; y <= maxYear; y += tickInterval) {
+    const x = P + (y / maxYear) * (W - 2 * P);
+    ticksHtml += `<line x1="${x}" y1="${H - P}" x2="${x}" y2="${H - P + 4}" stroke="#5a5a5a" stroke-width="0.5"/>`;
+    ticksHtml += `<text x="${x}" y="${H - P + 14}" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5a5a5a">y${y}</text>`;
+  }
+
+  let yMarksHtml = '';
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(p => {
+    const y = H - P - p * (H - 2 * P);
+    const val = maxBal * p;
+    yMarksHtml += `<line x1="${P}" y1="${y}" x2="${W - P}" y2="${y}" stroke="#d8cfb8" stroke-width="0.5" stroke-dasharray="2,3"/>`;
+    yMarksHtml += `<text x="${P - 5}" y="${y + 3}" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#5a5a5a">${fmtINR(val)}</text>`;
+  });
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="grad-area" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b8932f" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#b8932f" stop-opacity="0.05"/>
+      </linearGradient>
+    </defs>
+    ${yMarksHtml}
+    <path d="${areaD}" fill="url(#grad-area)" />
+    <path d="${pathD}" fill="none" stroke="#1a2e4a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${ticksHtml}
+    <line x1="${P}" y1="${H - P}" x2="${W - P}" y2="${H - P}" stroke="#1a2e4a" stroke-width="1"/>
+  `;
+}
+
+function drawTierCompare(corpus, city) {
+  const tiers = ['lean', 'comfortable', 'fatfire', 'ultra'];
+  const annualIncome = (state.monthlyIncome || 0) * 12;
+  let html = '';
+  tiers.forEach(t => {
+    const c = computeCity(city, t, state.kids, state.family, state.kidsLocal);
+    const annualGross = c.total * 12;
+    const schoolAnnual = c.monthly.school * 12;
+    const result = calculateRunway(
+      corpus,
+      annualGross,
+      state.returnRate,
+      state.inflation,
+      state.shockTest,
+      state.schoolDurationYears,
+      schoolAnnual,
+      annualIncome
+    );
+    const yearsText = result.infinite ? '80+' : (result.years >= 80 ? '80+' : result.years.toFixed(0));
+    const cls = t === state.tier ? 'tier-card current' : 'tier-card';
+    html += `
+      <div class="${cls}">
+        <div class="tier-card-label">${TIER_LABELS[t]}</div>
+        <div class="tier-card-years">${yearsText}<span style="font-size:0.55em; opacity:0.6;"> yr</span></div>
+        <div class="tier-card-cost">${fmtINR(annualGross)}/yr</div>
+      </div>
+    `;
+  });
+  document.getElementById('tier-compare').innerHTML = html;
+}
+
+// ============================================
+// POPULATE CITY DROPDOWN
+// ============================================
+function populateCityDropdown() {
+  const select = document.getElementById('city');
+  // Tier 1 first
+  const tier1 = CITIES.filter(c => c.tier === 1);
+  const tier2 = CITIES.filter(c => c.tier === 2);
+
+  let html = '<optgroup label="Tier 1">';
+  tier1.forEach(c => {
+    html += `<option value="${citySlugFromName(c.name)}">${c.name}</option>`;
+  });
+  html += '</optgroup><optgroup label="Tier 2">';
+  tier2.forEach(c => {
+    html += `<option value="${citySlugFromName(c.name)}">${c.name}</option>`;
+  });
+  html += '</optgroup>';
+  select.innerHTML = html;
+  select.value = state.citySlug;
+}
+
+// ============================================
+// SYNC DOM TO STATE
+// ============================================
+function syncControlsFromState() {
+  document.getElementById('corpus').value = state.corpus;
+  document.getElementById('corpus-currency').value = state.corpusCurrency;
+  document.getElementById('city').value = state.citySlug;
+  document.querySelectorAll('.tier-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tier === state.tier);
+  });
+  document.getElementById('family').value = state.family;
+  document.getElementById('family-count').textContent = state.family;
+  document.getElementById('kids').value = state.kids;
+  document.getElementById('kids-count').textContent = state.kids;
+  document.getElementById('kids-local').value = state.kidsLocal;
+  document.getElementById('kids-local-count').textContent = state.kidsLocal;
+  document.getElementById('car').value = state.carCost;
+  document.getElementById('setup-mode').value = state.setupMode;
+  document.getElementById('return-rate').value = state.returnRate;
+  document.getElementById('inflation').value = state.inflation;
+  document.getElementById('fx-rate').value = state.fxRate;
+  document.getElementById('monthly-income').value = state.monthlyIncome;
+  document.getElementById('school-duration').value = state.schoolDurationYears === 99 ? 25 : state.schoolDurationYears;
+  document.getElementById('school-duration-count').textContent = state.schoolDurationYears >= 25 ? '25+' : state.schoolDurationYears;
+  document.getElementById('edu-uplift').checked = state.educationUplift;
+  document.getElementById('shock-test').checked = state.shockTest;
+}
+
+// ============================================
+// EVENT HANDLERS
+// ============================================
+document.getElementById('corpus').addEventListener('input', e => {
+  state.corpus = parseFloat(e.target.value) || 0;
+  compute();
+});
+document.getElementById('corpus-currency').addEventListener('change', e => {
+  state.corpusCurrency = e.target.value;
+  compute();
+});
+document.getElementById('city').addEventListener('change', e => {
+  state.citySlug = e.target.value;
+  compute();
+});
+document.querySelectorAll('.tier-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.tier = btn.dataset.tier;
+    syncControlsFromState();
+    compute();
+  });
+});
+document.getElementById('family').addEventListener('input', e => {
+  state.family = parseInt(e.target.value) || 1;
+  document.getElementById('family-count').textContent = state.family;
+  compute();
+});
+document.getElementById('kids').addEventListener('input', e => {
+  state.kids = parseInt(e.target.value) || 0;
+  document.getElementById('kids-count').textContent = state.kids;
+  compute();
+});
+document.getElementById('kids-local').addEventListener('input', e => {
+  state.kidsLocal = parseInt(e.target.value) || 0;
+  document.getElementById('kids-local-count').textContent = state.kidsLocal;
+  compute();
+});
+document.getElementById('car').addEventListener('change', e => {
+  state.carCost = parseFloat(e.target.value) || 0;
+  compute();
+});
+document.getElementById('setup-mode').addEventListener('change', e => {
+  state.setupMode = e.target.value;
+  compute();
+});
+document.getElementById('return-rate').addEventListener('input', e => {
+  state.returnRate = parseFloat(e.target.value) || 0;
+  compute();
+});
+document.getElementById('inflation').addEventListener('input', e => {
+  state.inflation = parseFloat(e.target.value) || 0;
+  compute();
+});
+document.getElementById('fx-rate').addEventListener('input', e => {
+  state.fxRate = parseFloat(e.target.value) || 84;
+  compute();
+});
+
+// Advanced controls
+document.getElementById('monthly-income').addEventListener('input', e => {
+  state.monthlyIncome = Math.max(0, parseFloat(e.target.value) || 0);
+  document.getElementById('income-display').textContent =
+    state.monthlyIncome > 0
+      ? `${fmtINR(state.monthlyIncome * 12)}/yr · ${fmtUSD(state.monthlyIncome * 12 / state.fxRate)}/yr`
+      : '';
+  compute();
+});
+
+document.getElementById('school-duration').addEventListener('input', e => {
+  const v = parseInt(e.target.value) || 0;
+  // Slider goes 0-25, where 25 means "25+" = effectively forever (no dropoff)
+  state.schoolDurationYears = v >= 25 ? 99 : v;
+  document.getElementById('school-duration-count').textContent = v >= 25 ? '25+' : v;
+  compute();
+});
+
+document.getElementById('edu-uplift').addEventListener('change', e => {
+  state.educationUplift = e.target.checked;
+  compute();
+});
+
+document.getElementById('shock-test').addEventListener('change', e => {
+  state.shockTest = e.target.checked;
+  compute();
+});
+
+// Advanced section toggle
+document.getElementById('advanced-toggle').addEventListener('click', () => {
+  const section = document.querySelector('.advanced-section');
+  const body = document.getElementById('advanced-body');
+  const isOpen = section.classList.toggle('open');
+  body.style.display = isOpen ? 'block' : 'none';
+});
+
+// ============================================
+// INIT
+// ============================================
+populateCityDropdown();
+syncControlsFromState();
+
+// Auto-open advanced section if any advanced setting is non-default
+if (state.monthlyIncome > 0 || (state.schoolDurationYears !== 12 && state.schoolDurationYears < 25) || state.educationUplift || state.shockTest) {
+  const section = document.querySelector('.advanced-section');
+  section.classList.add('open');
+  document.getElementById('advanced-body').style.display = 'block';
+}
+
+// Initial income display
+if (state.monthlyIncome > 0) {
+  document.getElementById('income-display').textContent =
+    `${fmtINR(state.monthlyIncome * 12)}/yr · ${fmtUSD(state.monthlyIncome * 12 / state.fxRate)}/yr`;
+}
+
+compute();
+</script>
+
+</body>
+</html>
