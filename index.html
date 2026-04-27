@@ -36,40 +36,86 @@
     color: var(--text);
     line-height: 1.55;
     min-height: 100vh;
-    padding: 1.5rem 1rem;
+    padding: 0;
     font-size: 14px;
   }
 
-  .container { max-width: 1200px; margin: 0 auto; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
 
-  /* HEADER */
-  header {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  /* HERO BAND — full-width dark navy, matches NRI Scorecard pattern */
+  .hero {
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 3.5rem 1rem 3rem;
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
   }
-  .brand { display: flex; align-items: baseline; gap: 0.75rem; }
-  h1 {
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -30%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.75rem; font-weight: 700;
-    color: var(--navy); line-height: 1;
-    letter-spacing: -0.01em;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+    color: white;
   }
-  .eyebrow {
-    font-size: 0.7rem; letter-spacing: 0.2em;
-    text-transform: uppercase; color: var(--gold);
-    font-weight: 600;
+  .hero h1 .accent {
+    color: var(--gold);
+    font-style: italic;
   }
-  .tagline {
-    font-size: 0.85rem; color: var(--text-soft);
-    max-width: 480px; text-align: right;
+  .hero-meta {
+    font-size: 0.95rem;
+    color: rgba(250, 246, 237, 0.7);
+    margin-bottom: 1.4rem;
+    font-weight: 400;
   }
-  @media (max-width: 700px) { .tagline { text-align: left; } }
+  .hero-meta .dot {
+    margin: 0 0.6rem;
+    opacity: 0.5;
+  }
+  .hero-pills {
+    display: flex;
+    justify-content: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+  .hero-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--cream);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* MAIN CONTENT — body wraps in cream */
+  .main-content {
+    padding: 2rem 1rem 1rem;
+  }
+
+  /* OLD HEADER STYLES (kept for nothing — overridden) */
+  header { display: none; }
 
   /* ASSUMPTION BANNER */
   .assumption-banner {
@@ -140,6 +186,44 @@
     font-size: 0.75rem;
     color: var(--text-soft);
     margin-bottom: 1.1rem;
+  }
+
+  /* SCORECARD-STYLE PANEL HEADER — icon square + serif title + subtitle */
+  .panel-header-rich {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+  .panel-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--navy-deep);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .panel-header-rich .panel-text {
+    flex: 1;
+  }
+  .panel-header-rich h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin: 0 0 0.15rem 0;
+    letter-spacing: -0.01em;
+  }
+  .panel-header-rich .panel-text-sub {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    margin: 0;
+    line-height: 1.4;
   }
 
   /* INPUT FIELDS */
@@ -555,14 +639,22 @@
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <div class="brand">
-      <div class="eyebrow">Rupee Stories</div>
-      <h1>FatFIRE Calculator</h1>
+<div class="hero">
+  <div class="hero-inner">
+    <h1>India FatFIRE <span class="accent">Calculator</span></h1>
+    <div class="hero-meta">
+      <span>19 cities</span><span class="dot">·</span><span>4 lifestyle tiers</span><span class="dot">·</span><span>Real-return model</span>
     </div>
-    <div class="tagline">How long does your dollar corpus last as rupee runway in an Indian city?</div>
-  </header>
+    <div class="hero-pills">
+      <span class="hero-pill">🔒 No login</span>
+      <span class="hero-pill">🧮 Real-return math</span>
+      <span class="hero-pill">🏙️ 19 Indian cities</span>
+    </div>
+  </div>
+</div>
+
+<div class="main-content">
+<div class="container">
 
   <div class="assumption-banner">
     <span class="pill">Real return model</span>
@@ -574,8 +666,13 @@
   <div class="grid">
     <!-- INPUT PANEL -->
     <div class="panel">
-      <div class="panel-title">Your situation</div>
-      <p class="panel-sub">All figures in today's money. Assumes you rent and do not buy property.</p>
+      <div class="panel-header-rich">
+        <div class="panel-icon">⚙️</div>
+        <div class="panel-text">
+          <h2>Your situation</h2>
+          <p class="panel-text-sub">All figures in today's money. Assumes you rent and do not buy property.</p>
+        </div>
+      </div>
 
       <div class="field">
         <label>Corpus available</label>
@@ -729,9 +826,12 @@
 
     <!-- RESULTS PANEL -->
     <div class="panel">
-      <div class="results-header">
-        <h2>Your runway</h2>
-        <span class="city-tier-display" id="city-tier-display"></span>
+      <div class="panel-header-rich">
+        <div class="panel-icon">📊</div>
+        <div class="panel-text">
+          <h2>Your runway</h2>
+          <p class="panel-text-sub" id="city-tier-display">—</p>
+        </div>
       </div>
 
       <div class="real-return-bar" id="real-return-bar"></div>
@@ -781,6 +881,7 @@
     Any one of these can swing your runway by 20-40%. Treat this calculator as a directional sanity check, not a final answer. Budget high. Rejoice if you spend less.<br><br>
     Built for <strong>r/rupeestories</strong> · <strong>rupeestories.substack.com</strong>
   </div>
+</div>
 </div>
 
 <script>
